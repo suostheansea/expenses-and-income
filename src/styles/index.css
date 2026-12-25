@@ -3899,24 +3899,47 @@ body.modal-scroll-lock {
   }
 }
 
-@media (max-width: 430px) {
+@media (max-width: 480px) {
+  .exec-navbar {
+    padding: 8px 10px;
+  }
+  .exec-navbar-inner {
+    gap: 8px;
+  }
+  .exec-brand {
+    gap: 8px;
+    min-width: 0;
+  }
+  .exec-brand .brand-logo {
+    width: 34px;
+    height: 34px;
+    font-size: 0.88rem;
+    border-radius: 10px;
+  }
+  .exec-brand-text {
+    min-width: 0;
+  }
   .exec-brand-text strong {
-    font-size: 0.84rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .exec-nav-controls {
-    gap: 5px;
+    gap: 4px;
   }
   .exec-circle-btn {
-    min-width: 32px;
-    height: 32px;
-    padding: 0 7px;
-    font-size: 0.75rem;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    font-size: 0.72rem;
   }
   .exec-theme-pill,
   .exec-install-btn {
-    height: 32px;
-    padding: 0 9px;
-    font-size: 0.74rem;
+    height: 30px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+    gap: 4px;
   }
 }
 
