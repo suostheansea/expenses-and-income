@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Plus, Trash2, AlertTriangle, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { Plus, Trash2, AlertTriangle, CheckCircle2, ShieldAlert, ArrowLeft } from 'lucide-react';
 import { CategoryIcon } from './CategoryIcon';
 import { toUSD, fromUSD, formatMoney } from '../utils/currency';
 
@@ -9,6 +9,7 @@ export function BudgetsView({
   categories,
   settings,
   t,
+  onBack,
   onSaveBudget,
   onDeleteBudget,
 }) {
@@ -110,9 +111,15 @@ export function BudgetsView({
   return (
     <div className="view-stack">
       <div className="section-banner">
-        <div>
-          <h2>{t.budgets.title}</h2>
-          <p className="muted-text">{t.budgets.subtitle}</p>
+        <div className="section-banner-with-back">
+          <button type="button" className="btn-back" onClick={onBack}>
+            <ArrowLeft size={16} />
+            <span>{t.actions.back}</span>
+          </button>
+          <div>
+            <h2>{t.budgets.title}</h2>
+            <p className="muted-text">{t.budgets.subtitle}</p>
+          </div>
         </div>
         <button
           type="button"

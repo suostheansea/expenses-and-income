@@ -8,6 +8,7 @@ import {
   Calendar,
   TrendingDown,
   TrendingUp,
+  ArrowLeft,
 } from 'lucide-react';
 import { CategoryIcon } from './CategoryIcon';
 import {
@@ -23,6 +24,7 @@ export function TransactionsView({
   settings,
   t,
   initialFilter,
+  onBack,
   onEditTx,
   onDeleteTx,
   onOpenAdd,
@@ -154,7 +156,9 @@ export function TransactionsView({
             <CategoryIcon name={cat.icon} size={18} />
           </div>
           <div className="tx-info">
-            <div className="tx-title">{tx.title}</div>
+            <div className="tx-title">
+              {tx.title || (lang === 'km' ? cat.nameKm : cat.nameEn)}
+            </div>
             <div className="tx-meta">
               <span>{formatDateDisplay(tx.date, lang, t)}</span>
               <span>•</span>
@@ -207,6 +211,14 @@ export function TransactionsView({
 
   return (
     <div className="view-stack">
+      <div className="subpage-back-bar">
+        <button type="button" className="btn-back" onClick={onBack}>
+          <ArrowLeft size={16} />
+          <span>{t.actions.back}</span>
+        </button>
+        <h2 className="subpage-title">{t.transactions.title}</h2>
+      </div>
+
       {/* Top Separated Type Switcher */}
       <div className="mode-tabs-bar three-col">
         <button

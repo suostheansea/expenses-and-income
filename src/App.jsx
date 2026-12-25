@@ -41,6 +41,7 @@ import { PdfReportModal } from './components/PdfReportModal';
 export default function App() {
   const [state, setState] = useState(() => loadAppState());
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [tabHistory, setTabHistory] = useState([]);
   const [selectedMonth, setSelectedMonth] = useState(() => getCurrentMonthKey());
   const [stripYear, setStripYear] = useState(DEFAULT_APP_YEAR);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -286,15 +287,33 @@ export default function App() {
     { id: 'settings', label: t.nav.settings, icon: Settings },
   ];
 
+  const navigateTo = (nextTab) => {
+    if (nextTab === activeTab) return;
+    setTabHistory((prev) => [...prev.slice(-10), activeTab]);
+    setActiveTab(nextTab);
+  };
+
+  const handleGoBack = () => {
+    setTabHistory((prev) => {
+      if (prev.length === 0) {
+        setActiveTab('dashboard');
+        return prev;
+      }
+      const previous = prev[prev.length - 1];
+      setActiveTab(previous);
+      return prev.slice(0, -1);
+    });
+  };
+
   const handleJumpToMonth = (monthKey, type = 'expense') => {
     setSelectedMonth(monthKey);
     setTxInitialFilter({ type, categoryId: 'all' });
-    setActiveTab('transactions');
+    navigateTo('transactions');
   };
 
   const handleInspectCategory = (type, categoryId) => {
     setTxInitialFilter({ type, categoryId });
-    setActiveTab('transactions');
+    navigateTo('transactions');
   };
 
   const showMonthStrip = activeTab !== 'settings' && activeTab !== 'monthly';
@@ -321,7 +340,7 @@ export default function App() {
                 key={item.id}
                 type="button"
                 className={`nav-item ${activeTab === item.id ? 'active' : ''}`}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => navigateTo(item.id)}
               >
                 <Icon size={19} />
                 <span>{item.label}</span>
@@ -547,7 +566,7 @@ export default function App() {
               categories={categories}
               settings={settings}
               t={t}
-              onNavigate={setActiveTab}
+              onNavigate={navigateTo}
               onOpenAdd={handleOpenAdd}
               onEditTx={handleEditTx}
               onDeleteTx={handleDeleteTx}
@@ -562,6 +581,7 @@ export default function App() {
               categories={categories}
               settings={settings}
               t={t}
+              onBack={handleGoBack}
               onJumpToMonth={handleJumpToMonth}
               onOpenAdd={handleOpenAdd}
               onEditTx={handleEditTx}
@@ -577,6 +597,7 @@ export default function App() {
               settings={settings}
               t={t}
               initialFilter={txInitialFilter}
+              onBack={handleGoBack}
               onEditTx={handleEditTx}
               onDeleteTx={handleDeleteTx}
               onOpenAdd={handleOpenAdd}
@@ -590,6 +611,7 @@ export default function App() {
               categories={categories}
               settings={settings}
               t={t}
+              onBack={handleGoBack}
               onSaveBudget={handleSaveBudget}
               onDeleteBudget={handleDeleteBudget}
             />
@@ -600,6 +622,7 @@ export default function App() {
               settings={settings}
               categories={categories}
               t={t}
+              onBack={handleGoBack}
               isInstalled={isInstalled}
               offlineReady={offlineReady}
               onInstallClick={handleInstallClick}
@@ -624,7 +647,7 @@ export default function App() {
               key={item.id}
               type="button"
               className={`mobile-nav-item ${activeTab === item.id ? 'active' : ''}`}
-              onClick={() => setActiveTab(item.id)}
+              onClick={() => navigateTo(item.id)}
             >
               <Icon size={20} />
               <span>{item.label}</span>
@@ -699,6 +722,16 @@ export default function App() {
               <div className="offline-info-banner">
                 <CheckCircle2 size={17} />
                 <span>{t.pwa.offlineNote}</span>
+              </div>
+
+              <div className="modal-footer">
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => setShowInstallGuide(false)}
+                >
+                  {t.actions.close}
+                </button>
               </div>
             </div>
           </div>

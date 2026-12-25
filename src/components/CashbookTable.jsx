@@ -52,7 +52,9 @@ export function CashbookTable({
                   <td className="tabular muted-cell">{tx.stepNumber}</td>
                   <td className="tabular">{formatDateDisplay(tx.date, lang, t)}</td>
                   <td>
-                    <div className="cb-title">{tx.title}</div>
+                    <div className="cb-title">
+                      {tx.title || (lang === 'km' ? cat.nameKm : cat.nameEn)}
+                    </div>
                     {tx.note && <div className="cb-note">{tx.note}</div>}
                   </td>
                   <td>
@@ -161,7 +163,9 @@ export function CashbookTable({
                 </div>
               </div>
 
-              <div className="mobile-cb-title">{tx.title}</div>
+              <div className="mobile-cb-title">
+                {tx.title || (lang === 'km' ? cat.nameKm : cat.nameEn)}
+              </div>
               {tx.note && <div className="cb-note">{tx.note}</div>}
 
               <div className="mobile-cb-bottom tabular">

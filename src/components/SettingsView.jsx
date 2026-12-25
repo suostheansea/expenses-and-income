@@ -13,6 +13,7 @@ import {
   RefreshCw,
   Smartphone,
   CheckCircle2,
+  ArrowLeft,
 } from 'lucide-react';
 import { AVAILABLE_COLORS, AVAILABLE_ICONS } from '../data/categories';
 import { CategoryIcon } from './CategoryIcon';
@@ -21,6 +22,7 @@ export function SettingsView({
   settings,
   categories,
   t,
+  onBack,
   isInstalled,
   offlineReady,
   onInstallClick,
@@ -84,9 +86,15 @@ export function SettingsView({
   return (
     <div className="view-stack">
       <div className="section-banner">
-        <div>
-          <h2>{t.settings.title}</h2>
-          <p className="muted-text">{t.settings.subtitle}</p>
+        <div className="section-banner-with-back">
+          <button type="button" className="btn-back" onClick={onBack}>
+            <ArrowLeft size={16} />
+            <span>{t.actions.back}</span>
+          </button>
+          <div>
+            <h2>{t.settings.title}</h2>
+            <p className="muted-text">{t.settings.subtitle}</p>
+          </div>
         </div>
       </div>
 

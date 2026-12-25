@@ -86,7 +86,7 @@ export function exportTransactionsToCSV(transactions, categories, exchangeRate, 
       return [
         tx.date,
         tx.type,
-        tx.title,
+        tx.title || catName,
         catName,
         tx.amount,
         tx.currency,

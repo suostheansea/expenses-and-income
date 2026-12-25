@@ -110,11 +110,6 @@ export function TransactionModal({
       setError(t.modal.validationAmount);
       return;
     }
-    const cleanTitle = title.trim();
-    if (!cleanTitle) {
-      setError(t.modal.validationTitle);
-      return;
-    }
 
     onSave({
       id: editingTx ? editingTx.id : `tx-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -123,7 +118,7 @@ export function TransactionModal({
       amount: numericAmount,
       currency,
       categoryId,
-      title: cleanTitle,
+      title: title.trim(),
       date: date || getTodayISO(),
       paymentMethod,
       note: note.trim(),
@@ -144,8 +139,9 @@ export function TransactionModal({
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h2>{editingTx ? t.modal.editTitle : t.modal.newTitle}</h2>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">
-            <X size={20} />
+          <button type="button" className="btn-exit-pill" onClick={onClose} aria-label="Close">
+            <X size={16} />
+            <span>{t.actions.close}</span>
           </button>
         </div>
 

@@ -7,6 +7,7 @@ import {
   Flame,
   Plus,
   ArrowRight,
+  ArrowLeft,
   TrendingDown,
   TrendingUp,
   FileDown,
@@ -26,6 +27,7 @@ export function MonthlySummaryView({
   categories,
   settings,
   t,
+  onBack,
   onJumpToMonth,
   onOpenAdd,
   onEditTx,
@@ -171,11 +173,17 @@ export function MonthlySummaryView({
     <div className="view-stack">
       {/* Header + Year Switcher */}
       <div className="section-banner">
-        <div>
-          <h2>
-            {isExpense ? t.monthly.expenseTab : t.monthly.incomeTab} ({selectedYear})
-          </h2>
-          <p className="muted-text">{t.monthly.selectMonthHint}</p>
+        <div className="section-banner-with-back">
+          <button type="button" className="btn-back" onClick={onBack}>
+            <ArrowLeft size={16} />
+            <span>{t.actions.back}</span>
+          </button>
+          <div>
+            <h2>
+              {isExpense ? t.monthly.expenseTab : t.monthly.incomeTab} ({selectedYear})
+            </h2>
+            <p className="muted-text">{t.monthly.selectMonthHint}</p>
+          </div>
         </div>
 
         <div className="year-switcher">

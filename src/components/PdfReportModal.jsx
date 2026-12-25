@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { X, Printer, FileDown } from 'lucide-react';
+import { X, Printer, FileDown, ArrowLeft } from 'lucide-react';
 import {
   toUSD,
   fromUSD,
@@ -116,6 +116,10 @@ export function PdfReportModal({
           </div>
 
           <div className="pdf-toolbar-actions">
+            <button type="button" className="btn-secondary sm" onClick={onClose}>
+              <ArrowLeft size={15} />
+              <span>{t.actions.back}</span>
+            </button>
             <button type="button" className="btn-primary" onClick={handlePrintPdf}>
               <Printer size={16} />
               <span>{t.pdf.saveAsPdf}</span>
@@ -267,7 +271,7 @@ export function PdfReportModal({
                         <td className="tabular">{tx.stepNumber}</td>
                         <td className="tabular">{formatDateDisplay(tx.date, lang, t)}</td>
                         <td>
-                          <div className="pdf-tx-title">{tx.title}</div>
+                          <div className="pdf-tx-title">{tx.title || catName}</div>
                           {tx.note && <div className="pdf-tx-note">{tx.note}</div>}
                         </td>
                         <td>{catName}</td>
