@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  LayoutDashboard,
+  BookOpen,
+  TrendingDown,
+  TrendingUp,
   CalendarRange,
-  Layers,
   PieChart,
   Settings,
   Plus,
@@ -31,8 +32,8 @@ import {
   exportBackupJSON,
 } from './utils/storage';
 import { DashboardView } from './components/DashboardView';
+import { CategoryTypeView } from './components/CategoryTypeView';
 import { MonthlySummaryView } from './components/MonthlySummaryView';
-import { TransactionsView } from './components/TransactionsView';
 import { BudgetsView } from './components/BudgetsView';
 import { SettingsView } from './components/SettingsView';
 import { TransactionModal } from './components/TransactionModal';
@@ -48,7 +49,6 @@ export default function App() {
   const [editingTx, setEditingTx] = useState(null);
   const [modalPreset, setModalPreset] = useState(null);
   const [pdfMonthKey, setPdfMonthKey] = useState(null);
-  const [txInitialFilter, setTxInitialFilter] = useState({ type: 'expense', categoryId: 'all' });
   const [toast, setToast] = useState('');
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isInstalled, setIsInstalled] = useState(
@@ -279,12 +279,21 @@ export default function App() {
     showToast(t.toasts.cleared);
   };
 
-  const navItems = [
-    { id: 'dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
-    { id: 'monthly', label: t.nav.monthly, icon: CalendarRange },
-    { id: 'transactions', label: t.nav.transactions, icon: Layers },
-    { id: 'budgets', label: t.nav.budgets, icon: PieChart },
-    { id: 'settings', label: t.nav.settings, icon: Settings },
+  const desktopNavItems = [
+    { id: 'dashboard', label: t.nav.dashboard, icon: BookOpen, tone: 'accent' },
+    { id: 'expenses', label: t.nav.expenses, icon: TrendingDown, tone: 'expense' },
+    { id: 'income', label: t.nav.income, icon: TrendingUp, tone: 'income' },
+    { id: 'monthly', label: t.nav.monthly, icon: CalendarRange, tone: 'accent' },
+    { id: 'budgets', label: t.nav.budgets, icon: PieChart, tone: 'accent' },
+    { id: 'settings', label: t.nav.settings, icon: Settings, tone: 'accent' },
+  ];
+
+  const mobileNavItems = [
+    { id: 'dashboard', label: t.nav.dashboard, icon: BookOpen, tone: 'accent' },
+    { id: 'expenses', label: t.nav.expenses, icon: TrendingDown, tone: 'expense' },
+    { id: 'income', label: t.nav.income, icon: TrendingUp, tone: 'income' },
+    { id: 'monthly', label: t.nav.monthly, icon: CalendarRange, tone: 'accent' },
+    { id: 'settings', label: t.nav.settings, icon: Settings, tone: 'accent' },
   ];
 
   const navigateTo = (nextTab) => {
@@ -307,13 +316,7 @@ export default function App() {
 
   const handleJumpToMonth = (monthKey, type = 'expense') => {
     setSelectedMonth(monthKey);
-    setTxInitialFilter({ type, categoryId: 'all' });
-    navigateTo('transactions');
-  };
-
-  const handleInspectCategory = (type, categoryId) => {
-    setTxInitialFilter({ type, categoryId });
-    navigateTo('transactions');
+    navigateTo(type === 'income' ? 'income' : 'expenses');
   };
 
   const showMonthStrip = activeTab !== 'settings' && activeTab !== 'monthly';
@@ -333,13 +336,13 @@ export default function App() {
         </div>
 
         <nav className="sidebar-nav">
-          {navItems.map((item) => {
+          {desktopNavItems.map((item) => {
             const Icon = item.icon;
             return (
               <button
                 key={item.id}
                 type="button"
-                className={`nav-item ${activeTab === item.id ? 'active' : ''}`}
+                className={`nav-item ${item.tone} ${activeTab === item.id ? 'active' : ''}`}
                 onClick={() => navigateTo(item.id)}
               >
                 <Icon size={19} />
@@ -570,7 +573,39 @@ export default function App() {
               onOpenAdd={handleOpenAdd}
               onEditTx={handleEditTx}
               onDeleteTx={handleDeleteTx}
-              onInspectCategory={handleInspectCategory}
+              onOpenPdf={setPdfMonthKey}
+            />
+          )}
+
+          {activeTab === 'expenses' && (
+            <CategoryTypeView
+              mode="expense"
+              periodTransactions={periodTransactions}
+              selectedMonth={selectedMonth}
+              categories={categories}
+              settings={settings}
+              t={t}
+              onBack={handleGoBack}
+              onOpenAdd={handleOpenAdd}
+              onEditTx={handleEditTx}
+              onDeleteTx={handleDeleteTx}
+              onOpenBudgets={() => navigateTo('budgets')}
+              onOpenPdf={setPdfMonthKey}
+            />
+          )}
+
+          {activeTab === 'income' && (
+            <CategoryTypeView
+              mode="income"
+              periodTransactions={periodTransactions}
+              selectedMonth={selectedMonth}
+              categories={categories}
+              settings={settings}
+              t={t}
+              onBack={handleGoBack}
+              onOpenAdd={handleOpenAdd}
+              onEditTx={handleEditTx}
+              onDeleteTx={handleDeleteTx}
               onOpenPdf={setPdfMonthKey}
             />
           )}
@@ -587,20 +622,6 @@ export default function App() {
               onEditTx={handleEditTx}
               onDeleteTx={handleDeleteTx}
               onOpenPdf={setPdfMonthKey}
-            />
-          )}
-
-          {activeTab === 'transactions' && (
-            <TransactionsView
-              periodTransactions={periodTransactions}
-              categories={categories}
-              settings={settings}
-              t={t}
-              initialFilter={txInitialFilter}
-              onBack={handleGoBack}
-              onEditTx={handleEditTx}
-              onDeleteTx={handleDeleteTx}
-              onOpenAdd={handleOpenAdd}
             />
           )}
 
@@ -640,13 +661,13 @@ export default function App() {
 
       {/* Mobile Bottom Navigation */}
       <nav className="mobile-bottom-nav no-print">
-        {navItems.map((item) => {
+        {mobileNavItems.map((item) => {
           const Icon = item.icon;
           return (
             <button
               key={item.id}
               type="button"
-              className={`mobile-nav-item ${activeTab === item.id ? 'active' : ''}`}
+              className={`mobile-nav-item ${item.tone} ${activeTab === item.id ? 'active' : ''}`}
               onClick={() => navigateTo(item.id)}
             >
               <Icon size={20} />

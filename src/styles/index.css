@@ -186,6 +186,16 @@ select {
   font-weight: 600;
 }
 
+.nav-item.expense.active {
+  background: var(--expense-soft);
+  color: var(--expense);
+}
+
+.nav-item.income.active {
+  background: var(--income-soft);
+  color: var(--income);
+}
+
 .sidebar-footer {
   display: flex;
   flex-direction: column;
@@ -2378,6 +2388,14 @@ select {
   color: var(--accent);
 }
 
+.mobile-nav-item.expense.active {
+  color: var(--expense);
+}
+
+.mobile-nav-item.income.active {
+  color: var(--income);
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -3449,6 +3467,132 @@ select {
   background: var(--expense-soft);
   border-color: var(--expense);
   color: var(--expense);
+}
+
+/* =========================================================
+   Dedicated Expenses & Income Tab Styles
+   ========================================================= */
+.subpage-back-bar.space-between {
+  justify-content: space-between;
+}
+
+.clickable-kpi {
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.clickable-kpi:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-inline-link.income {
+  background: var(--income-soft);
+  color: var(--income);
+}
+
+.type-hero-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.type-hero-card.expense {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--expense-soft) 100%);
+  border-color: color-mix(in srgb, var(--expense) 30%, var(--border));
+  border-top: 4px solid var(--expense);
+}
+
+.type-hero-card.income {
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--income-soft) 100%);
+  border-color: color-mix(in srgb, var(--income) 30%, var(--border));
+  border-top: 4px solid var(--income);
+}
+
+.type-hero-label-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.type-hero-val {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.type-hero-sub {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.cat-tab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.cat-accordion-card {
+  padding: 0;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cat-accordion-card.expanded {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.cat-accordion-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 10px 14px;
+}
+
+.cat-accordion-trigger {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 2px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cat-accordion-body {
+  border-top: 1px solid var(--border);
+  background: var(--bg-hover);
+  padding: 10px 14px 12px;
+  animation: fadeIn 0.15s ease;
+}
+
+.cat-empty-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 2px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 860px) {
+  .cat-tab-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* =========================================================
