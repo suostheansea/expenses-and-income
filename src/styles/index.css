@@ -65,6 +65,9 @@ body {
   background-color: var(--bg-app);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: none;
   line-height: 1.5;
 }
 
@@ -73,6 +76,7 @@ input,
 select {
   font-family: inherit;
   color: inherit;
+  touch-action: manipulation;
 }
 
 .tabular {
@@ -3088,6 +3092,17 @@ select {
 }
 
 @media (max-width: 980px) {
+  /* Keep inputs >= 16px on mobile so iOS Safari never auto-zooms on focus */
+  input[type='text'],
+  input[type='number'],
+  input[type='date'],
+  select,
+  .text-input,
+  .search-box input,
+  .compact-select {
+    font-size: 16px;
+  }
+
   .month-tabs-strip {
     padding: 8px 14px;
   }
