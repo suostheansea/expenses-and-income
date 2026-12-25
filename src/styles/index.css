@@ -8,9 +8,9 @@
   --text-secondary: #475569;
   --text-muted: #64748b;
 
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: #eef2ff;
+  --accent: #1b5e3a;
+  --accent-hover: #14472c;
+  --accent-soft: #e6f4ec;
 
   --income: #10b981;
   --income-soft: #ecfdf5;
@@ -36,9 +36,9 @@
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
 
-  --accent: #6366f1;
-  --accent-hover: #818cf8;
-  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-soft: rgba(52, 211, 153, 0.16);
 
   --income: #34d399;
   --income-soft: rgba(16, 185, 129, 0.14);
@@ -110,15 +110,15 @@ select {
 }
 
 .brand-logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
-  color: #ffffff;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1b4332, #2d6a4f);
+  color: #f4d35e;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.5);
+  box-shadow: 0 6px 14px -6px rgba(27, 67, 50, 0.55);
   flex-shrink: 0;
 }
 
@@ -390,7 +390,7 @@ select {
 .btn-primary {
   background: var(--accent);
   color: #ffffff;
-  box-shadow: 0 6px 16px -6px rgba(79, 70, 229, 0.55);
+  box-shadow: 0 6px 16px -6px rgba(27, 94, 58, 0.48);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -3644,6 +3644,279 @@ body.modal-scroll-lock {
 @media (max-width: 860px) {
   .cat-tab-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Executive Horizontal Top Navbar (Reference Inspired)
+   ========================================================= */
+.app-shell.topnav-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.exec-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+}
+
+.exec-navbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.exec-brand {
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.exec-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.exec-brand-text strong {
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.exec-brand-text small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.exec-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.exec-nav-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.exec-nav-tab:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.exec-nav-tab.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.exec-nav-tab.expense.active {
+  background: var(--expense-soft);
+  color: var(--expense);
+}
+
+.exec-nav-tab.income.active {
+  background: var(--income-soft);
+  color: var(--income);
+}
+
+.exec-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.exec-circle-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.exec-circle-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.exec-theme-pill {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.exec-theme-pill:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.exec-install-btn {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--border));
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.81rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.exec-install-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.month-strip-bar {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.month-strip-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.strip-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  border-radius: 999px !important;
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+}
+
+.mobile-nav-pill-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+
+.mobile-nav-item.active .mobile-nav-pill-wrap {
+  background: var(--accent-soft);
+}
+
+.mobile-nav-item.expense.active .mobile-nav-pill-wrap {
+  background: var(--expense-soft);
+}
+
+.mobile-nav-item.income.active .mobile-nav-pill-wrap {
+  background: var(--income-soft);
+}
+
+@media (max-width: 980px) {
+  .exec-navbar {
+    padding: 9px 14px;
+  }
+  .exec-nav-links {
+    display: none;
+  }
+  .exec-brand-text small {
+    display: none;
+  }
+  .exec-brand-text strong {
+    font-size: 0.9rem;
+  }
+  .hide-sm {
+    display: none;
+  }
+  .exec-theme-pill {
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+  .exec-install-btn {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 430px) {
+  .exec-brand-text strong {
+    font-size: 0.84rem;
+  }
+  .exec-nav-controls {
+    gap: 5px;
+  }
+  .exec-circle-btn {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 7px;
+    font-size: 0.75rem;
+  }
+  .exec-theme-pill,
+  .exec-install-btn {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 0.74rem;
   }
 }
 

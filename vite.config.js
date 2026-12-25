@@ -19,7 +19,7 @@ export default defineConfig({
         name: 'Expenses and Income',
         short_name: 'E.I',
         description: '2027 Personal Expenses & Income Tracker (USD & KHR, Offline Ready)',
-        theme_color: '#4F46E5',
+        theme_color: '#1B4332',
         background_color: '#F5F7FB',
         display: 'standalone',
         orientation: 'portrait-primary',

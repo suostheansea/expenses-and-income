@@ -137,7 +137,6 @@ export default function App() {
     return transactions.filter((tx) => tx.date?.startsWith(selectedMonth));
   }, [transactions, selectedMonth]);
 
-  // Compute current remaining balance in USD for the target month (used in modal live preview)
   const getMonthBalanceUsd = (targetDate) => {
     const mKey = targetDate ? targetDate.slice(0, 7) : selectedMonth;
     const txs =
@@ -155,7 +154,6 @@ export default function App() {
     return getMonthBalanceUsd(refDate);
   }, [editingTx, modalPreset, selectedMonth, transactions, settings.exchangeRate]);
 
-  // Track which months in stripYear have transactions (for subtle dot indicator)
   const monthsWithData = useMemo(() => {
     const set = new Set();
     for (const tx of transactions) {
@@ -322,83 +320,110 @@ export default function App() {
   const showMonthStrip = activeTab !== 'settings' && activeTab !== 'monthly';
 
   return (
-    <div className="app-shell">
-      {/* Desktop Sidebar */}
-      <aside className="sidebar no-print">
-        <div className="brand">
-          <div className="brand-logo brand-monogram" aria-label="E.I Logo">
-            E.I
-          </div>
-          <div>
-            <div className="brand-name">{t.appName}</div>
-            <div className="brand-tagline">{t.appTagline}</div>
-          </div>
-        </div>
+    <div className="app-shell topnav-layout">
+      {/* Sleek Sticky Top Navigation Bar (inspired by clean horizontal executive nav) */}
+      <header className="exec-navbar no-print">
+        <div className="exec-navbar-inner">
+          {/* Left: Brand Monogram + Title */}
+          <button
+            type="button"
+            className="exec-brand"
+            onClick={() => navigateTo('dashboard')}
+          >
+            <span className="brand-logo brand-monogram" aria-label="E.I Logo">
+              E.I
+            </span>
+            <span className="exec-brand-text">
+              <strong>{t.appName}</strong>
+              <small>{t.appTagline}</small>
+            </span>
+          </button>
 
-        <nav className="sidebar-nav">
-          {desktopNavItems.map((item) => {
-            const Icon = item.icon;
-            return (
+          {/* Center: Clean Horizontal Pill Navigation Tabs (Desktop) */}
+          <nav className="exec-nav-links" aria-label="Main navigation">
+            {desktopNavItems.map((item) => (
               <button
                 key={item.id}
                 type="button"
-                className={`nav-item ${item.tone} ${activeTab === item.id ? 'active' : ''}`}
+                className={`exec-nav-tab ${item.tone} ${activeTab === item.id ? 'active' : ''}`}
                 onClick={() => navigateTo(item.id)}
               >
-                <Icon size={19} />
-                <span>{item.label}</span>
+                {item.label}
               </button>
-            );
-          })}
-        </nav>
+            ))}
+          </nav>
 
-        <div className="sidebar-footer">
-          {!isInstalled && (
+          {/* Right: Clean Circular & Pill Controls (Currency, Lang, Day/Night, Install) */}
+          <div className="exec-nav-controls">
+            {isOffline && (
+              <span className="offline-pill" title={t.pwa.offlineMode}>
+                <WifiOff size={13} />
+                <span className="hide-xs">Offline</span>
+              </span>
+            )}
+
             <button
               type="button"
-              className="btn-install-app full-width"
-              onClick={handleInstallClick}
+              className="exec-circle-btn tabular"
+              onClick={() =>
+                handleUpdateSettings({
+                  displayCurrency: settings.displayCurrency === 'USD' ? 'KHR' : 'USD',
+                })
+              }
+              title={t.settings.displayCurrency}
             >
-              <Smartphone size={15} />
-              <span>{t.pwa.installApp}</span>
+              {settings.displayCurrency === 'USD' ? '$' : '៛'}
             </button>
-          )}
-          <div className="rate-badge tabular">
-            <span>1 USD = {settings.exchangeRate.toLocaleString()} ៛</span>
-          </div>
-          <div className="sidebar-quick-actions">
+
             <button
               type="button"
-              className="btn-income-sm full-width"
-              onClick={() => handleOpenAdd({ type: 'income' })}
+              className="exec-circle-btn"
+              onClick={() =>
+                handleUpdateSettings({
+                  lang: settings.lang === 'km' ? 'en' : 'km',
+                })
+              }
+              title={t.settings.language}
             >
-              <Plus size={16} />
-              <span>{t.actions.addIncome}</span>
+              {settings.lang === 'km' ? 'ខ្មែរ' : 'A'}
             </button>
+
             <button
               type="button"
-              className="btn-expense-sm full-width"
-              onClick={() => handleOpenAdd({ type: 'expense' })}
+              className="exec-theme-pill"
+              onClick={() =>
+                handleUpdateSettings({
+                  theme: settings.theme === 'dark' ? 'light' : 'dark',
+                })
+              }
+              aria-label="Toggle theme"
             >
-              <Plus size={16} />
-              <span>{t.actions.addExpense}</span>
+              {settings.theme === 'dark' ? <Moon size={15} /> : <Sun size={15} />}
+              <span>
+                {settings.theme === 'dark' ? t.settings.darkMode : t.settings.lightMode}
+              </span>
             </button>
+
+            {!isInstalled && (
+              <button
+                type="button"
+                className="exec-install-btn"
+                onClick={handleInstallClick}
+                title={t.pwa.installApp}
+              >
+                <Smartphone size={15} />
+                <span className="hide-sm">{t.pwa.installApp}</span>
+              </button>
+            )}
           </div>
         </div>
-      </aside>
+      </header>
 
-      {/* Main Content Area */}
-      <div className="main-area no-print">
-        <header className="topbar">
-          <div className="topbar-left">
-            <div className="mobile-brand">
-              <span className="brand-logo sm brand-monogram" aria-label="E.I Logo">
-                E.I
-              </span>
-              <strong>{t.appName}</strong>
-            </div>
-
-            {showMonthStrip && (
+      {/* Secondary Context Strip: Year 2027 + 12-Month Pills + Quick Action Pills */}
+      {showMonthStrip && (
+        <div className="month-tabs-strip no-print">
+          <div className="month-strip-bar">
+            <div className="month-strip-top-row">
               <div className="year-mini-switcher">
                 <button
                   type="button"
@@ -430,106 +455,35 @@ export default function App() {
                   <ChevronRight size={16} />
                 </button>
               </div>
-            )}
-          </div>
 
-          <div className="topbar-right">
-            {isOffline && (
-              <span className="offline-pill" title={t.pwa.offlineMode}>
-                <WifiOff size={14} />
-                <span className="hide-xs">Offline</span>
-              </span>
-            )}
+              <div className="strip-quick-actions">
+                <button
+                  type="button"
+                  className="btn-pdf sm pill-btn"
+                  onClick={() => setPdfMonthKey(selectedMonth)}
+                >
+                  <FileDown size={14} />
+                  <span>{t.actions.exportPdf}</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn-income-sm pill-btn"
+                  onClick={() => handleOpenAdd({ type: 'income' })}
+                >
+                  <Plus size={14} />
+                  <span>{t.modal.income}</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn-expense-sm pill-btn"
+                  onClick={() => handleOpenAdd({ type: 'expense' })}
+                >
+                  <Plus size={14} />
+                  <span>{t.modal.expense}</span>
+                </button>
+              </div>
+            </div>
 
-            {!isInstalled && (
-              <button
-                type="button"
-                className="btn-install-app sm mobile-only-install"
-                onClick={handleInstallClick}
-                title={t.pwa.installApp}
-              >
-                <Smartphone size={15} />
-                <span className="hide-xs">{t.pwa.installApp}</span>
-              </button>
-            )}
-
-            {activeTab !== 'settings' && (
-              <button
-                type="button"
-                className="btn-pdf sm"
-                onClick={() => setPdfMonthKey(selectedMonth)}
-                title={t.actions.exportPdf}
-              >
-                <FileDown size={15} />
-                <span className="hide-xs">{t.actions.exportPdf}</span>
-              </button>
-            )}
-
-            {/* Quick Currency Toggle */}
-            <button
-              type="button"
-              className="topbar-chip tabular"
-              onClick={() =>
-                handleUpdateSettings({
-                  displayCurrency: settings.displayCurrency === 'USD' ? 'KHR' : 'USD',
-                })
-              }
-              title={t.settings.displayCurrency}
-            >
-              {settings.displayCurrency === 'USD' ? '$ USD' : '៛ KHR'}
-            </button>
-
-            {/* Quick Language Toggle */}
-            <button
-              type="button"
-              className="topbar-chip"
-              onClick={() =>
-                handleUpdateSettings({
-                  lang: settings.lang === 'km' ? 'en' : 'km',
-                })
-              }
-              title={t.settings.language}
-            >
-              {settings.lang === 'km' ? 'ខ្មែរ' : 'EN'}
-            </button>
-
-            {/* Theme Toggle */}
-            <button
-              type="button"
-              className="icon-btn subtle"
-              onClick={() =>
-                handleUpdateSettings({
-                  theme: settings.theme === 'dark' ? 'light' : 'dark',
-                })
-              }
-              aria-label="Toggle theme"
-            >
-              {settings.theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-
-            <button
-              type="button"
-              className="btn-income-sm"
-              onClick={() => handleOpenAdd({ type: 'income' })}
-            >
-              <Plus size={15} />
-              <span className="hide-xs">{t.modal.income}</span>
-            </button>
-
-            <button
-              type="button"
-              className="btn-expense-sm"
-              onClick={() => handleOpenAdd({ type: 'expense' })}
-            >
-              <Plus size={15} />
-              <span className="hide-xs">{t.modal.expense}</span>
-            </button>
-          </div>
-        </header>
-
-        {/* Separated Month-by-Month Strip: ខែមករា | ខែកុម្ភៈ | ... | ខែធ្នូ */}
-        {showMonthStrip && (
-          <div className="month-tabs-strip">
             <div className="month-tabs-inner">
               {t.months.map((mName, idx) => {
                 const key = `${stripYear}-${String(idx + 1).padStart(2, '0')}`;
@@ -559,105 +513,106 @@ export default function App() {
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Main Content Area */}
+      <main className="page-content no-print">
+        {activeTab === 'dashboard' && (
+          <DashboardView
+            periodTransactions={periodTransactions}
+            selectedMonth={selectedMonth}
+            categories={categories}
+            settings={settings}
+            t={t}
+            onNavigate={navigateTo}
+            onOpenAdd={handleOpenAdd}
+            onEditTx={handleEditTx}
+            onDeleteTx={handleDeleteTx}
+            onOpenPdf={setPdfMonthKey}
+          />
         )}
 
-        <main className="page-content">
-          {activeTab === 'dashboard' && (
-            <DashboardView
-              periodTransactions={periodTransactions}
-              selectedMonth={selectedMonth}
-              categories={categories}
-              settings={settings}
-              t={t}
-              onNavigate={navigateTo}
-              onOpenAdd={handleOpenAdd}
-              onEditTx={handleEditTx}
-              onDeleteTx={handleDeleteTx}
-              onOpenPdf={setPdfMonthKey}
-            />
-          )}
+        {activeTab === 'expenses' && (
+          <CategoryTypeView
+            mode="expense"
+            periodTransactions={periodTransactions}
+            selectedMonth={selectedMonth}
+            categories={categories}
+            settings={settings}
+            t={t}
+            onBack={handleGoBack}
+            onOpenAdd={handleOpenAdd}
+            onEditTx={handleEditTx}
+            onDeleteTx={handleDeleteTx}
+            onOpenBudgets={() => navigateTo('budgets')}
+            onOpenPdf={setPdfMonthKey}
+          />
+        )}
 
-          {activeTab === 'expenses' && (
-            <CategoryTypeView
-              mode="expense"
-              periodTransactions={periodTransactions}
-              selectedMonth={selectedMonth}
-              categories={categories}
-              settings={settings}
-              t={t}
-              onBack={handleGoBack}
-              onOpenAdd={handleOpenAdd}
-              onEditTx={handleEditTx}
-              onDeleteTx={handleDeleteTx}
-              onOpenBudgets={() => navigateTo('budgets')}
-              onOpenPdf={setPdfMonthKey}
-            />
-          )}
+        {activeTab === 'income' && (
+          <CategoryTypeView
+            mode="income"
+            periodTransactions={periodTransactions}
+            selectedMonth={selectedMonth}
+            categories={categories}
+            settings={settings}
+            t={t}
+            onBack={handleGoBack}
+            onOpenAdd={handleOpenAdd}
+            onEditTx={handleEditTx}
+            onDeleteTx={handleDeleteTx}
+            onOpenPdf={setPdfMonthKey}
+          />
+        )}
 
-          {activeTab === 'income' && (
-            <CategoryTypeView
-              mode="income"
-              periodTransactions={periodTransactions}
-              selectedMonth={selectedMonth}
-              categories={categories}
-              settings={settings}
-              t={t}
-              onBack={handleGoBack}
-              onOpenAdd={handleOpenAdd}
-              onEditTx={handleEditTx}
-              onDeleteTx={handleDeleteTx}
-              onOpenPdf={setPdfMonthKey}
-            />
-          )}
+        {activeTab === 'monthly' && (
+          <MonthlySummaryView
+            allTransactions={transactions}
+            categories={categories}
+            settings={settings}
+            t={t}
+            onBack={handleGoBack}
+            onJumpToMonth={handleJumpToMonth}
+            onOpenAdd={handleOpenAdd}
+            onEditTx={handleEditTx}
+            onDeleteTx={handleDeleteTx}
+            onOpenPdf={setPdfMonthKey}
+          />
+        )}
 
-          {activeTab === 'monthly' && (
-            <MonthlySummaryView
-              allTransactions={transactions}
-              categories={categories}
-              settings={settings}
-              t={t}
-              onBack={handleGoBack}
-              onJumpToMonth={handleJumpToMonth}
-              onOpenAdd={handleOpenAdd}
-              onEditTx={handleEditTx}
-              onDeleteTx={handleDeleteTx}
-              onOpenPdf={setPdfMonthKey}
-            />
-          )}
+        {activeTab === 'budgets' && (
+          <BudgetsView
+            budgets={budgets}
+            periodTransactions={periodTransactions}
+            categories={categories}
+            settings={settings}
+            t={t}
+            onBack={handleGoBack}
+            onSaveBudget={handleSaveBudget}
+            onDeleteBudget={handleDeleteBudget}
+          />
+        )}
 
-          {activeTab === 'budgets' && (
-            <BudgetsView
-              budgets={budgets}
-              periodTransactions={periodTransactions}
-              categories={categories}
-              settings={settings}
-              t={t}
-              onBack={handleGoBack}
-              onSaveBudget={handleSaveBudget}
-              onDeleteBudget={handleDeleteBudget}
-            />
-          )}
-
-          {activeTab === 'settings' && (
-            <SettingsView
-              settings={settings}
-              categories={categories}
-              t={t}
-              onBack={handleGoBack}
-              isInstalled={isInstalled}
-              offlineReady={offlineReady}
-              onInstallClick={handleInstallClick}
-              onUpdateSettings={handleUpdateSettings}
-              onAddCategory={handleAddCategory}
-              onDeleteCategory={handleDeleteCategory}
-              onExportCsv={handleExportCsv}
-              onExportJson={handleExportJson}
-              onImportJson={handleImportJson}
-              onClearAll={handleClearAll}
-            />
-          )}
-        </main>
-      </div>
+        {activeTab === 'settings' && (
+          <SettingsView
+            settings={settings}
+            categories={categories}
+            t={t}
+            onBack={handleGoBack}
+            isInstalled={isInstalled}
+            offlineReady={offlineReady}
+            onInstallClick={handleInstallClick}
+            onUpdateSettings={handleUpdateSettings}
+            onAddCategory={handleAddCategory}
+            onDeleteCategory={handleDeleteCategory}
+            onExportCsv={handleExportCsv}
+            onExportJson={handleExportJson}
+            onImportJson={handleImportJson}
+            onClearAll={handleClearAll}
+          />
+        )}
+      </main>
 
       {/* Mobile Bottom Navigation */}
       <nav className="mobile-bottom-nav no-print">
@@ -670,7 +625,9 @@ export default function App() {
               className={`mobile-nav-item ${item.tone} ${activeTab === item.id ? 'active' : ''}`}
               onClick={() => navigateTo(item.id)}
             >
-              <Icon size={20} />
+              <span className="mobile-nav-pill-wrap">
+                <Icon size={19} />
+              </span>
               <span>{item.label}</span>
             </button>
           );
@@ -702,7 +659,7 @@ export default function App() {
         onClose={() => setPdfMonthKey(null)}
       />
 
-      {/* Install App Guide Modal (for iPhone Safari / browsers without native prompt) */}
+      {/* Install App Guide Modal */}
       {showInstallGuide && (
         <div
           className="modal-backdrop no-print"
@@ -718,11 +675,12 @@ export default function App() {
               </div>
               <button
                 type="button"
-                className="icon-btn"
+                className="btn-exit-pill"
                 onClick={() => setShowInstallGuide(false)}
                 aria-label="Close"
               >
-                <X size={20} />
+                <X size={16} />
+                <span>{t.actions.close}</span>
               </button>
             </div>
             <div className="modal-body">
