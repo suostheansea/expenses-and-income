@@ -54,7 +54,7 @@ export function CategoryTypeView({
         if (tx.type !== mode) return false;
         if (!q) return true;
         const cat = modeCategories.find((c) => c.id === tx.categoryId);
-        const hay = [tx.title, tx.note, cat?.nameKm, cat?.nameEn, tx.paymentMethod]
+        const hay = [tx.title, tx.note, cat?.nameKm, cat?.nameEn]
           .filter(Boolean)
           .join(' ')
           .toLowerCase();
@@ -305,10 +305,6 @@ export function CategoryTypeView({
                               <div className="tx-title">{tx.title || cat.name}</div>
                               <div className="tx-meta">
                                 <span>{formatDateDisplay(tx.date, lang, t)}</span>
-                                <span>•</span>
-                                <span className="payment-tag">
-                                  {t.paymentMethods[tx.paymentMethod] || tx.paymentMethod}
-                                </span>
                                 {tx.note && (
                                   <>
                                     <span>•</span>

@@ -65,7 +65,6 @@ export function exportTransactionsToCSV(transactions, categories, exchangeRate, 
     'Amount',
     'Currency',
     'USD Equivalent',
-    'Payment Method',
     'Note',
   ];
 
@@ -91,7 +90,6 @@ export function exportTransactionsToCSV(transactions, categories, exchangeRate, 
         tx.amount,
         tx.currency,
         usdEq,
-        tx.paymentMethod || 'cash',
         tx.note || '',
       ]
         .map(escapeCsv)

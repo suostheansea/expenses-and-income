@@ -4,7 +4,6 @@ import {
   ArrowDownLeft,
   ArrowUpRight,
   Calendar,
-  CreditCard,
   FileText,
   Trash2,
   ArrowRight,
@@ -42,7 +41,6 @@ export function TransactionModal({
   const [categoryId, setCategoryId] = useState('');
   const [title, setTitle] = useState('');
   const [date, setDate] = useState(getTodayISO());
-  const [paymentMethod, setPaymentMethod] = useState('aba');
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
 
@@ -61,7 +59,6 @@ export function TransactionModal({
       setCategoryId(editingTx.categoryId);
       setTitle(editingTx.title);
       setDate(editingTx.date);
-      setPaymentMethod(editingTx.paymentMethod || 'cash');
       setNote(editingTx.note || '');
     } else {
       const nextType = preset?.type || 'expense';
@@ -72,7 +69,6 @@ export function TransactionModal({
       setCategoryId(preset?.categoryId || (fallbackCat ? fallbackCat.id : ''));
       setTitle('');
       setDate(preset?.date || getTodayISO());
-      setPaymentMethod('aba');
       setNote('');
     }
   }, [isOpen, editingTx, preset, categories, settings.displayCurrency]);
@@ -139,7 +135,6 @@ export function TransactionModal({
       categoryId,
       title: title.trim(),
       date: date || getTodayISO(),
-      paymentMethod,
       note: note.trim(),
     });
     onClose();
@@ -330,35 +325,17 @@ export function TransactionModal({
             </div>
           </div>
 
-          {/* Date & Payment Method */}
-          <div className="form-row-2">
-            <div className="form-group">
-              <label>
-                <Calendar size={14} /> {t.modal.date}
-              </label>
-              <input
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="text-input tabular"
-              />
-            </div>
-
-            <div className="form-group">
-              <label>
-                <CreditCard size={14} /> {t.modal.paymentMethod}
-              </label>
-              <select
-                value={paymentMethod}
-                onChange={(e) => setPaymentMethod(e.target.value)}
-                className="text-input"
-              >
-                <option value="aba">{t.paymentMethods.aba}</option>
-                <option value="cash">{t.paymentMethods.cash}</option>
-                <option value="wing">{t.paymentMethods.wing}</option>
-                <option value="card">{t.paymentMethods.card}</option>
-              </select>
-            </div>
+          {/* Date */}
+          <div className="form-group">
+            <label>
+              <Calendar size={14} /> {t.modal.date}
+            </label>
+            <input
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className="text-input tabular"
+            />
           </div>
 
           {error && <div className="form-error">{error}</div>}
