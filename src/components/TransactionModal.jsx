@@ -83,6 +83,25 @@ export function TransactionModal({
     }
   }, [filteredCategories, categoryId]);
 
+  // Lock background page completely still while the modal is open (iOS & Android safe)
+  useEffect(() => {
+    if (!isOpen) return;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const html = document.documentElement;
+    const body = document.body;
+
+    html.classList.add('modal-scroll-lock');
+    body.classList.add('modal-scroll-lock');
+    body.style.top = `-${scrollY}px`;
+
+    return () => {
+      html.classList.remove('modal-scroll-lock');
+      body.classList.remove('modal-scroll-lock');
+      body.style.top = '';
+      window.scrollTo(0, scrollY);
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const { displayCurrency, exchangeRate } = settings;
@@ -174,13 +193,13 @@ export function TransactionModal({
                 <span className="currency-prefix">{currency === 'USD' ? '$' : '៛'}</span>
                 <input
                   type="number"
+                  inputMode="decimal"
                   step={currency === 'USD' ? '0.01' : '100'}
                   min="0"
                   placeholder={currency === 'USD' ? '0.00' : '0'}
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   className="amount-input tabular"
-                  autoFocus
                 />
               </div>
               <div className="currency-toggle-group">
@@ -251,16 +270,31 @@ export function TransactionModal({
             </div>
           </div>
 
-          {/* Title */}
-          <div className="form-group">
-            <label>{t.modal.titleLabel}</label>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder={t.modal.titlePlaceholder}
-              className="text-input"
-            />
+          {/* Title & Note (both optional, compact row) */}
+          <div className="form-row-2">
+            <div className="form-group">
+              <label>{t.modal.titleLabel}</label>
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder={t.modal.titlePlaceholder}
+                className="text-input"
+              />
+            </div>
+
+            <div className="form-group">
+              <label>
+                <FileText size={14} /> {t.modal.note}
+              </label>
+              <input
+                type="text"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder={t.modal.notePlaceholder}
+                className="text-input"
+              />
+            </div>
           </div>
 
           {/* Category Grid */}
@@ -285,7 +319,7 @@ export function TransactionModal({
                       className="cat-dot-icon"
                       style={{ backgroundColor: `${cat.color}20`, color: cat.color }}
                     >
-                      <CategoryIcon name={cat.icon} size={16} />
+                      <CategoryIcon name={cat.icon} size={15} />
                     </span>
                     <span className="cat-option-label">
                       {settings.lang === 'km' ? cat.nameKm : cat.nameEn}
@@ -325,20 +359,6 @@ export function TransactionModal({
                 <option value="card">{t.paymentMethods.card}</option>
               </select>
             </div>
-          </div>
-
-          {/* Note */}
-          <div className="form-group">
-            <label>
-              <FileText size={14} /> {t.modal.note}
-            </label>
-            <input
-              type="text"
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              placeholder={t.modal.notePlaceholder}
-              className="text-input"
-            />
           </div>
 
           {error && <div className="form-error">{error}</div>}
