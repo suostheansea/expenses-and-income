@@ -3257,9 +3257,12 @@ body.modal-scroll-lock {
   .pdf-toolbar {
     padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
   }
+  .pdf-toolbar-title {
+    display: none;
+  }
   .pdf-print-btn {
-    padding: 7px 11px;
-    font-size: 0.78rem;
+    padding: 8px 13px;
+    font-size: 0.8rem;
   }
   .pdf-scroll-area {
     padding: 10px 10px calc(20px + env(safe-area-inset-bottom));
